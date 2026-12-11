@@ -3,3 +3,4 @@ Thumbs.db
 *.vim
 build/
 *.swp
+.cache/
