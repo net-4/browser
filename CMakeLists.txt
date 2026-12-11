@@ -12,6 +12,9 @@ add_subdirectory(tests)
 
 add_library(net4browser STATIC
   header/header.hpp
+
+  header/markdown-engine/nodes.hpp src/markdown-engine/nodes.cpp
+
   header/browser.hpp src/browser.cpp)
 
 target_include_directories(net4browser PUBLIC ${CMAKE_SOURCE_DIR})
