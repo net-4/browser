@@ -18,17 +18,61 @@ n4_node::print ()
 n4_node::n4_node (n4NodeType _Type) : type{ _Type } {}
 n4_node::~n4_node () {}
 
-n4_string &
+n4_string_t &
 n4_text::get_val ()
 {
   return val;
 }
 
-const n4_string &
+const n4_string_t &
 n4_text::get_val () const
 {
   return val;
 }
 
-n4_text::n4_text (n4_string s) : n4_node (n4NodeType::NODE_TEXT), val{ s } {}
+n4_text::n4_text (n4_string_t s) : n4_node (n4NodeType::NODE_TEXT), val{ s } {}
+
+void
+n4_text::print ()
+{
+  std::cout << "[n4_text] " << val << '\n';
+}
+
+n4_heading::n4_heading (n4_int_t _V)
+    : n4_node (n4NodeType::NODE_HEADING), lev (_V)
+{
+}
+
+n4_int_t &
+n4_heading::get_level ()
+{
+  return lev;
+}
+
+const n4_int_t &
+n4_heading::get_level () const
+{
+  return lev;
+}
+
+n4_string_t &
+n4_bq::get_val ()
+{
+  return val;
+}
+
+const n4_string_t &
+n4_bq::get_val () const
+{
+  return val;
+}
+
+n4_bq::n4_bq (n4_string_t s) : n4_node (n4NodeType::NODE_TEXT), val{ s } {}
+
+void
+n4_bq::print ()
+{
+  std::cout << "[n4_bq] " << val << '\n';
+}
+
 }

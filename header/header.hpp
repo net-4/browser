@@ -33,7 +33,9 @@ using namespace std;
 
 namespace net4
 {
-using n4_string = std::string;
+using n4_string_t = std::string;
+using n4_int_t = int;
+using n4_float_t = float;
 }
 
 #endif

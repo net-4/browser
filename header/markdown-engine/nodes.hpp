@@ -28,14 +28,43 @@ public:
 
 class n4_text : public n4_node
 {
-  n4_string val;
+  n4_string_t val;
 
 public:
-  n4_text (n4_string);
+  n4_text (n4_string_t);
 
-  n4_string &get_val ();
-  const n4_string &get_val () const;
+  n4_string_t &get_val ();
+  const n4_string_t &get_val () const;
+
+  void print () override;
 };
+
+class n4_heading : public n4_node
+{
+  n4_int_t lev;
+
+public:
+  n4_heading (n4_int_t);
+
+  n4_int_t &get_level ();
+  const n4_int_t &get_level () const;
+
+  void print () override;
+};
+
+class n4_bq : public n4_node
+{
+  n4_string_t val;
+
+public:
+  n4_bq (n4_string_t);
+
+  n4_string_t &get_val ();
+  const n4_string_t &get_val () const;
+
+  void print () override;
+};
+
 }
 
 #endif
