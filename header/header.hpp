@@ -31,4 +31,9 @@ using namespace std;
 
 #define NET4_API
 
+namespace net4
+{
+using n4_string = std::string;
+}
+
 #endif
