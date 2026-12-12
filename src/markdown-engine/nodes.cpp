@@ -75,4 +75,44 @@ n4_bq::print ()
   std::cout << "[n4_bq] " << val << '\n';
 }
 
+n4_string_t &
+n4_link::get_val ()
+{
+  return val;
+}
+
+const n4_string_t &
+n4_link::get_val () const
+{
+  return val;
+}
+
+n4_link::n4_link (n4_string_t s) : n4_node (n4NodeType::NODE_TEXT), val{ s } {}
+
+void
+n4_link::print ()
+{
+  std::cout << "[n4_link] " << val << '\n';
+}
+
+n4_string_t &
+n4_img::get_val ()
+{
+  return val;
+}
+
+const n4_string_t &
+n4_img::get_val () const
+{
+  return val;
+}
+
+n4_img::n4_img (n4_string_t s) : n4_node (n4NodeType::NODE_TEXT), val{ s } {}
+
+void
+n4_img::print ()
+{
+  std::cout << "[n4_img] " << val << '\n';
+}
+
 }

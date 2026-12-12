@@ -65,6 +65,32 @@ public:
   void print () override;
 };
 
+class n4_link : public n4_node
+{
+  n4_string_t val;
+
+public:
+  n4_link (n4_string_t);
+
+  n4_string_t &get_val ();
+  const n4_string_t &get_val () const;
+
+  void print () override;
+};
+
+class n4_img : public n4_node
+{
+  n4_string_t val;
+
+public:
+  n4_img (n4_string_t);
+
+  n4_string_t &get_val ();
+  const n4_string_t &get_val () const;
+
+  void print () override;
+};
+
 }
 
 #endif
