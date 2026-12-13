@@ -5,3 +5,5 @@ build/
 *.swp
 .cache/
 *.vim.bak
+
+CMakePresets.json

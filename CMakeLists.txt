@@ -8,6 +8,10 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 enable_testing()
 
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
+
+qt_standard_project_setup()
+
 add_subdirectory(tests)
 
 add_library(net4browser STATIC
@@ -16,5 +20,12 @@ add_library(net4browser STATIC
   header/markdown-engine/nodes.hpp src/markdown-engine/nodes.cpp
 
   header/browser.hpp src/browser.cpp)
+
+target_link_libraries(net4browser
+  PUBLIC
+    Qt6::Core
+    Qt6::Gui
+    Qt6::Widgets
+)
 
 target_include_directories(net4browser PUBLIC ${CMAKE_SOURCE_DIR})
