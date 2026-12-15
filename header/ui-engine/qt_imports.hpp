@@ -5,6 +5,7 @@
 
 #include <QApplication>
 #include <QObject>
+#include <QScreen>
 #include <QWidget>
 
 #endif
