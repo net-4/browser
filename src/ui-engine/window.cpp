@@ -1,37 +1,52 @@
 #include "header/ui-engine/window.hpp"
-#include <QtCore/qnamespace.h>
-#include <QtCore/qobject.h>
-#include <QtGui/qinputmethod.h>
-#include <QtGui/qpaintdevice.h>
-#include <QtGui/qscreen.h>
-#include <QtWidgets/qwidget.h>
+#include "header/header.hpp"
 
 namespace net4
 {
-uwindow_t::uwindow_t (QWidget *parent) : QWidget (parent, Qt::Window) {}
+uapplication_t::uapplication_t (int &argc, char **argv) : m_app (argc, argv) {}
+
+int
+uapplication_t::run ()
+{
+  return m_app.exec ();
+}
+
+uwindow_t::uwindow_t (QWidget *parent) : m_win (parent) {}
 
 void
 uwindow_t::toggle_full_screen ()
 {
-  if (isFullScreen ())
-    showNormal ();
+  if (m_win.isFullScreen ())
+    m_win.showNormal ();
   else
-    showFullScreen ();
+    m_win.showFullScreen ();
 }
 
 void
 uwindow_t::center_on_screen ()
 {
-  QScreen *cur_sc = screen ();
+  QScreen *cur_sc = m_win.screen ();
 
   if (!cur_sc)
     return;
 
   QRect area = cur_sc->availableGeometry ();
-  QRect frame = frameGeometry ();
+  QRect frame = m_win.frameGeometry ();
 
   frame.moveCenter (area.center ());
 
-  move (frame.topLeft ());
+  m_win.move (frame.topLeft ());
+}
+
+void
+uwindow_t::set_window_title (n4_string_t s)
+{
+  m_win.setWindowTitle (QString::fromStdString (s));
+}
+
+void
+uwindow_t::show ()
+{
+  m_win.show ();
 }
 }
