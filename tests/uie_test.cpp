@@ -1,6 +1,5 @@
 #include "header/browser.hpp"
 #include "header/ui-engine/window.hpp"
-#include <QtWidgets/qwidget.h>
 
 int
 main (int argc, char **argv)

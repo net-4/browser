@@ -1,5 +1,3 @@
-#include <QtWidgets/qapplication.h>
-#include <QtWidgets/qwidget.h>
 #if !defined(NET4_BROWSER_UIE_WINDOW_HPP)
 #define NET4_BROWSER_UIE_WINDOW_HPP
 

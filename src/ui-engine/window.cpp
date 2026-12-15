@@ -1,12 +1,5 @@
 #include "header/ui-engine/window.hpp"
 #include "header/header.hpp"
-#include <QtCore/qcoreapplication.h>
-#include <QtCore/qnamespace.h>
-#include <QtCore/qobject.h>
-#include <QtGui/qinputmethod.h>
-#include <QtGui/qpaintdevice.h>
-#include <QtGui/qscreen.h>
-#include <QtWidgets/qwidget.h>
 
 namespace net4
 {
