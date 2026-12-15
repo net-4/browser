@@ -12,6 +12,7 @@ main (int argc, char **argv)
   w.setApplicationVersion ("1.0");
 
   uwindow_t ww;
+  ww.setWindowTitle ("Net::4");
   ww.show ();
 
   return w.run ();
