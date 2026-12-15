@@ -1,6 +1,10 @@
 #if !defined(NET4_BROWSER_MDE_PARSER_HPP)
 #define NET4_BROWSER_MDE_PARSER_HPP
 
+#include "header/header.hpp"
+#include "header/markdown-engine/link.hpp"
+#include "header/markdown-engine/nodes.hpp"
+
 namespace net4
 {
 typedef struct _strc_mde_parser_data
