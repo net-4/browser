@@ -38,8 +38,8 @@ n4_text::print ()
   std::cout << "[n4_text] " << val << '\n';
 }
 
-n4_heading::n4_heading (n4_int_t _V)
-    : n4_node (n4NodeType::NODE_HEADING), lev (_V)
+n4_heading::n4_heading (n4_int_t _V, n4_string_t _S)
+    : n4_node (n4NodeType::NODE_HEADING), lev (_V), val (_S)
 {
 }
 
@@ -53,6 +53,24 @@ const n4_int_t &
 n4_heading::get_level () const
 {
   return lev;
+}
+
+n4_string_t &
+n4_heading::get_val ()
+{
+  return val;
+}
+
+const n4_string_t &
+n4_heading::get_val () const
+{
+  return val;
+}
+
+void
+n4_heading::print ()
+{
+  std::cout << "[n4_heading] " << lev << '\t' << val << '\n';
 }
 
 n4_string_t &

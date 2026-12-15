@@ -12,12 +12,14 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 
 qt_standard_project_setup()
 
-add_subdirectory(tests)
-
 add_library(net4browser STATIC
   header/header.hpp
 
   header/markdown-engine/nodes.hpp src/markdown-engine/nodes.cpp
+  header/markdown-engine/link.hpp src/markdown-engine/link.cpp
+
+  header/ui-engine/window.hpp src/ui-engine/window.cpp
+  header/ui-engine/qt_imports.hpp
 
   header/browser.hpp src/browser.cpp)
 
@@ -29,3 +31,5 @@ target_link_libraries(net4browser
 )
 
 target_include_directories(net4browser PUBLIC ${CMAKE_SOURCE_DIR})
+
+add_subdirectory(tests)

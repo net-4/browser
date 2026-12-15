@@ -42,12 +42,16 @@ public:
 class n4_heading : public n4_node
 {
   n4_int_t lev;
+  n4_string_t val;
 
 public:
-  n4_heading (n4_int_t);
+  n4_heading (n4_int_t, n4_string_t);
 
   n4_int_t &get_level ();
   const n4_int_t &get_level () const;
+
+  n4_string_t &get_val ();
+  const n4_string_t &get_val () const;
 
   void print () override;
 };
