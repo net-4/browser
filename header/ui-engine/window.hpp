@@ -1,3 +1,5 @@
+#include <QtWidgets/qapplication.h>
+#include <QtWidgets/qwidget.h>
 #if !defined(NET4_BROWSER_UIE_WINDOW_HPP)
 #define NET4_BROWSER_UIE_WINDOW_HPP
 
@@ -6,27 +8,29 @@
 
 namespace net4
 {
-class uapplication_t : public QApplication
+class uapplication_t
 {
-public:
-  uapplication_t (int &argc, char **argv) : QApplication (argc, argv) {}
+  QApplication m_app;
 
-  int
-  run ()
-  {
-    return QApplication::exec ();
-  }
+public:
+  uapplication_t (int &, char **);
+
+  int run ();
 };
 
-class uwindow_t : public QWidget
+class uwindow_t
 {
-  Q_OBJECT
+  QWidget m_win;
 
 public:
   explicit uwindow_t (QWidget *parent = nullptr);
 
   void toggle_full_screen ();
   void center_on_screen ();
+
+  void set_window_title (n4_string_t);
+
+  void show ();
 };
 }
 
