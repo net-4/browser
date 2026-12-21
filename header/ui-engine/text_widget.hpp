@@ -40,6 +40,15 @@ public:
                   QWidget * = nullptr);
 
   ~utext_widget_t ();
+
+  utext_widget_t (const utext_widget_t &) = delete;
+  utext_widget_t &operator= (const utext_widget_t &) = delete;
+
+  utext_widget_t (const utext_widget_t &&) = delete;
+  utext_widget_t &operator= (const utext_widget_t &&) = delete;
+
+  void show ();
+  void hide ();
 };
 }
 
