@@ -4,8 +4,15 @@
 #include "header/header.hpp"
 
 #include <QApplication>
+#include <QLabel>
 #include <QObject>
+#include <QPointer>
 #include <QScreen>
 #include <QWidget>
+
+#include <QtCore/qobject.h>
+#include <QtWidgets/qwidget.h>
+
+#include <QtCore/qnamespace.h>
 
 #endif

@@ -1,4 +1,46 @@
 #if !defined(NET4_BROWSER_UIE_TEXT_WIDGET_HPP)
 #define NET4_BROWSER_UIE_TEXT_WIDGET_HPP
 
+#include "header/header.hpp"
+#include "header/ui-engine/qt_imports.hpp"
+
+namespace net4
+{
+typedef struct __net4_uie_text_widget_options_str
+{
+  int text_size = 16;
+
+  QString font_family;
+  QColor text_color;
+  QColor background_color;
+
+  bool bold = false;
+  bool italics = false;
+  bool word_wrap = false;
+
+  Qt::Alignment alignment = Qt::AlignLeft | Qt::AlignVCenter;
+
+  int margin = 0;
+
+  Qt::TextInteractionFlags interaction = Qt::NoTextInteraction;
+
+  Qt::TextFormat text_format = Qt::PlainText;
+
+} utext_widget_options_t;
+
+class utext_widget_t
+{
+  QPointer<QLabel> m_label;
+
+public:
+  explicit utext_widget_t (const n4_string_t &text, int text_size,
+                           QWidget * = nullptr);
+
+  utext_widget_t (const n4_string_t &, const utext_widget_options_t &,
+                  QWidget * = nullptr);
+
+  ~utext_widget_t ();
+};
+}
+
 #endif
