@@ -32,9 +32,10 @@ class utext_widget_t
 {
   QPointer<QLabel> m_label;
 
+  void apply_options (const utext_widget_options_t &);
+
 public:
-  explicit utext_widget_t (const n4_string_t &text, int text_size,
-                           QWidget * = nullptr);
+  explicit utext_widget_t (const n4_string_t &, int, QWidget * = nullptr);
 
   utext_widget_t (const n4_string_t &, const utext_widget_options_t &,
                   QWidget * = nullptr);
