@@ -7,6 +7,8 @@
 
 namespace net4
 {
+
+class ubrowser_layout_t;
 class uapplication_t
 {
   QApplication m_app;
@@ -21,6 +23,8 @@ class uwindow_t
 {
   QWidget m_win;
 
+  ubrowser_layout_t *layout{ nullptr };
+
 public:
   explicit uwindow_t (QWidget *parent = nullptr);
 
@@ -34,7 +38,11 @@ public:
 
   void show ();
 
+  void add_to_layout (QWidget *);
+
   QWidget &get_m_win ();
+
+  ~uwindow_t ();
 };
 }
 

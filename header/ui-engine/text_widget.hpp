@@ -4,6 +4,7 @@
 #include "header/header.hpp"
 #include "header/ui-engine/browser_layout.hpp"
 #include "header/ui-engine/qt_imports.hpp"
+#include "header/ui-engine/window.hpp"
 
 namespace net4
 {
@@ -32,14 +33,17 @@ typedef struct __net4_uie_text_widget_options_str
 class utext_widget_t
 {
   QPointer<QLabel> m_label;
+  uwindow_t *p_win{ nullptr };
+
+  bool _added_to_layout{ false };
 
   void apply_options (const utext_widget_options_t &);
 
 public:
-  explicit utext_widget_t (const n4_string_t &, int, QWidget * = nullptr);
+  explicit utext_widget_t (const n4_string_t &, int, uwindow_t *);
 
   utext_widget_t (const n4_string_t &, const utext_widget_options_t &,
-                  QWidget * = nullptr);
+                  uwindow_t *);
 
   ~utext_widget_t ();
 
@@ -54,8 +58,6 @@ public:
 
   void show ();
   void hide ();
-
-  void add_to (ubrowser_layout_t &);
 };
 }
 

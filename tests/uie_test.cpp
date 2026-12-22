@@ -35,23 +35,17 @@ main (int argc, char **argv)
 #endif
   // end-abstraction
 
-  ubrowser_layout_t bl (window);
-
   utext_widget_options_t qo;
   qo.bold = qo.italics = true;
   qo.text_color = QColor ("#BBBBBB");
   qo.background_color = QColor ("#444444");
   qo.alignment = Qt::AlignCenter;
 
-  utext_widget_t q ("Hello again", qo, &window.get_m_win ());
-  q.add_to (bl);
+  utext_widget_t q ("Hello again", qo, &window);
   q.show ();
 
-  utext_widget_t t ("Hello, World!", 28, &window.get_m_win ());
-  t.add_to (bl);
+  utext_widget_t t ("Hello, World!", 28, &window);
   t.show ();
-
-  bl.stretch (1);
 
   window.show ();
 

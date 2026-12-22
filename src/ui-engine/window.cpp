@@ -1,5 +1,6 @@
 #include "header/ui-engine/window.hpp"
 #include "header/header.hpp"
+#include "header/ui-engine/browser_layout.hpp"
 #include <QtWidgets/qwidget.h>
 
 namespace net4
@@ -12,7 +13,10 @@ uapplication_t::run ()
   return m_app.exec ();
 }
 
-uwindow_t::uwindow_t (QWidget *parent) : m_win (parent) {}
+uwindow_t::uwindow_t (QWidget *parent) : m_win (parent)
+{
+  layout = new ubrowser_layout_t (*this);
+}
 
 void
 uwindow_t::toggle_full_screen ()
@@ -48,6 +52,9 @@ uwindow_t::set_window_title (n4_string_t s)
 void
 uwindow_t::show ()
 {
+  if (layout)
+    layout->stretch (1);
+
   m_win.show ();
 }
 
@@ -67,5 +74,18 @@ void
 uwindow_t::set_width (int w)
 {
   m_win.setMinimumWidth (w);
+}
+
+void
+uwindow_t::add_to_layout (QWidget *wd)
+{
+  if (layout)
+    layout->add_widget (wd);
+}
+
+uwindow_t::~uwindow_t ()
+{
+  if (layout)
+    delete layout;
 }
 }

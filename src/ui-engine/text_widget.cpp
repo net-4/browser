@@ -1,4 +1,5 @@
 #include "header/ui-engine/text_widget.hpp"
+#include "header/browser.hpp"
 #include "header/header.hpp"
 #include "header/ui-engine/browser_layout.hpp"
 #include <QtCore/qsize.h>
@@ -13,16 +14,17 @@
 namespace net4
 {
 utext_widget_t::utext_widget_t (const n4_string_t &text, int text_size,
-                                QWidget *parent)
+                                uwindow_t *par)
     : utext_widget_t (text, utext_widget_options_t{ .text_size = text_size },
-                      parent)
+                      par)
 {
 }
 
 utext_widget_t::utext_widget_t (const n4_string_t &text,
                                 const utext_widget_options_t &options,
-                                QWidget *parent)
-    : m_label (new QLabel (QString::fromStdString (text), parent))
+                                uwindow_t *par)
+    : m_label (new QLabel (QString::fromStdString (text), &par->get_m_win ())),
+      p_win (par)
 {
   apply_options (options);
 }
@@ -108,6 +110,12 @@ utext_widget_t::~utext_widget_t ()
 void
 utext_widget_t::show ()
 {
+  if (!_added_to_layout && p_win && m_label)
+    {
+      _added_to_layout = true;
+      p_win->add_to_layout (m_label.data ());
+    }
+
   if (m_label)
     m_label->show ();
 }
@@ -117,12 +125,5 @@ utext_widget_t::hide ()
 {
   if (m_label)
     m_label->hide ();
-}
-
-void
-utext_widget_t::add_to (ubrowser_layout_t &l)
-{
-  if (m_label)
-    l.add_widget (m_label.data ());
 }
 }
