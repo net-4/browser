@@ -19,6 +19,7 @@ add_library(net4browser STATIC
   header/markdown-engine/link.hpp src/markdown-engine/link.cpp
 
   header/ui-engine/window.hpp src/ui-engine/window.cpp
+  header/ui-engine/text_widget.hpp src/ui-engine/text_widget.cpp
   header/ui-engine/qt_imports.hpp
 
   header/browser.hpp src/browser.cpp)

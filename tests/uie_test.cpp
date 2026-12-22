@@ -1,6 +1,7 @@
 #include "header/browser.hpp"
 #include "header/header.hpp"
 #include "header/ui-engine/window.hpp"
+#include <QtCore/qnamespace.h>
 
 int
 main (int argc, char **argv)
@@ -11,7 +12,6 @@ main (int argc, char **argv)
 
   uwindow_t window;
   window.set_window_title ("Net::4");
-  window.show ();
 
   // abstraction
 #if 0
@@ -31,6 +31,17 @@ main (int argc, char **argv)
 
 #endif
   // end-abstraction
+
+  utext_widget_options_t qo;
+  qo.bold = qo.italics = true;
+  qo.text_color = QColor ("#BBBBBB");
+  qo.background_color = QColor ("#444444");
+  qo.alignment = Qt::AlignCenter;
+
+  utext_widget_t q ("Hello again", qo, &window.get_m_win ());
+  q.show ();
+
+  window.show ();
 
   return app.run ();
 }

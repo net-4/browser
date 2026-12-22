@@ -1,3 +1,4 @@
+#include <QtGui/qcolor.h>
 #if !defined(NET4_BROWSER_UIE_TEXT_WIDGET_HPP)
 #define NET4_BROWSER_UIE_TEXT_WIDGET_HPP
 
@@ -47,6 +48,9 @@ public:
 
   utext_widget_t (const utext_widget_t &&) = delete;
   utext_widget_t &operator= (const utext_widget_t &&) = delete;
+
+  void set_text_color (const QColor &);
+  void set_background_color (const QColor &);
 
   void show ();
   void hide ();

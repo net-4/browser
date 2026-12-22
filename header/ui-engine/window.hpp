@@ -1,3 +1,4 @@
+#include <QtWidgets/qwidget.h>
 #if !defined(NET4_BROWSER_UIE_WINDOW_HPP)
 #define NET4_BROWSER_UIE_WINDOW_HPP
 
@@ -29,6 +30,8 @@ public:
   void set_window_title (n4_string_t);
 
   void show ();
+
+  QWidget &get_m_win ();
 };
 }
 

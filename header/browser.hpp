@@ -7,6 +7,7 @@
 #include "header/markdown-engine/nodes.hpp"
 
 #include "header/ui-engine/qt_imports.hpp"
+#include "header/ui-engine/text_widget.hpp"
 #include "header/ui-engine/window.hpp"
 
 #endif

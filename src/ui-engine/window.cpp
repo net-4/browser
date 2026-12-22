@@ -1,5 +1,6 @@
 #include "header/ui-engine/window.hpp"
 #include "header/header.hpp"
+#include <QtWidgets/qwidget.h>
 
 namespace net4
 {
@@ -48,5 +49,11 @@ void
 uwindow_t::show ()
 {
   m_win.show ();
+}
+
+QWidget &
+uwindow_t::get_m_win ()
+{
+  return m_win;
 }
 }
