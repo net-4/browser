@@ -1,5 +1,6 @@
 #include "header/ui-engine/text_widget.hpp"
 #include "header/header.hpp"
+#include "header/ui-engine/browser_layout.hpp"
 #include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qcolor.h>
@@ -119,9 +120,9 @@ utext_widget_t::hide ()
 }
 
 void
-utext_widget_t::add_to (QLayout &l)
+utext_widget_t::add_to (ubrowser_layout_t &l)
 {
   if (m_label)
-    l.addWidget (m_label.data ());
+    l.add_widget (m_label.data ());
 }
 }

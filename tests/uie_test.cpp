@@ -35,7 +35,7 @@ main (int argc, char **argv)
 #endif
   // end-abstraction
 
-  QVBoxLayout *lt = new QVBoxLayout (&window.get_m_win ());
+  ubrowser_layout_t bl (window);
 
   utext_widget_options_t qo;
   qo.bold = qo.italics = true;
@@ -44,14 +44,14 @@ main (int argc, char **argv)
   qo.alignment = Qt::AlignCenter;
 
   utext_widget_t q ("Hello again", qo, &window.get_m_win ());
-  q.add_to (*lt);
+  q.add_to (bl);
   q.show ();
 
   utext_widget_t t ("Hello, World!", 28, &window.get_m_win ());
-  t.add_to (*lt);
+  t.add_to (bl);
   t.show ();
 
-  lt->addStretch (1);
+  bl.stretch (1);
 
   window.show ();
 

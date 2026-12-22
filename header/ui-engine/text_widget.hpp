@@ -1,9 +1,8 @@
-#include <QtGui/qcolor.h>
-#include <QtWidgets/qwidget.h>
 #if !defined(NET4_BROWSER_UIE_TEXT_WIDGET_HPP)
 #define NET4_BROWSER_UIE_TEXT_WIDGET_HPP
 
 #include "header/header.hpp"
+#include "header/ui-engine/browser_layout.hpp"
 #include "header/ui-engine/qt_imports.hpp"
 
 namespace net4
@@ -56,7 +55,7 @@ public:
   void show ();
   void hide ();
 
-  void add_to (QLayout &);
+  void add_to (ubrowser_layout_t &);
 };
 }
 
