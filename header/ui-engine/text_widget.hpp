@@ -1,4 +1,5 @@
 #include <QtGui/qcolor.h>
+#include <QtWidgets/qwidget.h>
 #if !defined(NET4_BROWSER_UIE_TEXT_WIDGET_HPP)
 #define NET4_BROWSER_UIE_TEXT_WIDGET_HPP
 
@@ -54,6 +55,8 @@ public:
 
   void show ();
   void hide ();
+
+  void add_to (QLayout &);
 };
 }
 

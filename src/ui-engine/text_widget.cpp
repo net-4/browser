@@ -1,9 +1,12 @@
 #include "header/ui-engine/text_widget.hpp"
 #include "header/header.hpp"
+#include <QtCore/qsize.h>
 #include <QtCore/qvariant.h>
 #include <QtGui/qcolor.h>
 #include <QtGui/qfont.h>
 #include <QtGui/qpalette.h>
+#include <QtWidgets/qsizepolicy.h>
+#include <QtWidgets/qwidget.h>
 #include <algorithm>
 
 namespace net4
@@ -45,6 +48,15 @@ utext_widget_t::apply_options (const utext_widget_options_t &options)
   m_label->setMargin (std::max (0, options.margin));
   m_label->setTextFormat (options.text_format);
   m_label->setTextInteractionFlags (options.interaction);
+
+  QSizePolicy policy = m_label->sizePolicy ();
+
+  policy.setHorizontalPolicy (QSizePolicy::Expanding);
+
+  policy.setVerticalPolicy (options.word_wrap ? QSizePolicy::Maximum
+                                              : QSizePolicy::Fixed);
+
+  m_label->setSizePolicy (policy);
 
   if (options.text_color.isValid ())
     set_text_color (options.text_color);
@@ -104,5 +116,12 @@ utext_widget_t::hide ()
 {
   if (m_label)
     m_label->hide ();
+}
+
+void
+utext_widget_t::add_to (QLayout &l)
+{
+  if (m_label)
+    l.addWidget (m_label.data ());
 }
 }

@@ -29,6 +29,9 @@ public:
 
   void set_window_title (n4_string_t);
 
+  void set_height (int);
+  void set_width (int);
+
   void show ();
 
   QWidget &get_m_win ();

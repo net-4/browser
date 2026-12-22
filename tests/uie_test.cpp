@@ -2,6 +2,7 @@
 #include "header/header.hpp"
 #include "header/ui-engine/window.hpp"
 #include <QtCore/qnamespace.h>
+#include <QtWidgets/qboxlayout.h>
 
 int
 main (int argc, char **argv)
@@ -12,6 +13,8 @@ main (int argc, char **argv)
 
   uwindow_t window;
   window.set_window_title ("Net::4");
+  window.set_height (800);
+  window.set_width (1200);
 
   // abstraction
 #if 0
@@ -32,6 +35,8 @@ main (int argc, char **argv)
 #endif
   // end-abstraction
 
+  QVBoxLayout *lt = new QVBoxLayout (&window.get_m_win ());
+
   utext_widget_options_t qo;
   qo.bold = qo.italics = true;
   qo.text_color = QColor ("#BBBBBB");
@@ -39,7 +44,14 @@ main (int argc, char **argv)
   qo.alignment = Qt::AlignCenter;
 
   utext_widget_t q ("Hello again", qo, &window.get_m_win ());
+  q.add_to (*lt);
   q.show ();
+
+  utext_widget_t t ("Hello, World!", 28, &window.get_m_win ());
+  t.add_to (*lt);
+  t.show ();
+
+  lt->addStretch (1);
 
   window.show ();
 

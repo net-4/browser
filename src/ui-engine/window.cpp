@@ -56,4 +56,16 @@ uwindow_t::get_m_win ()
 {
   return m_win;
 }
+
+void
+uwindow_t::set_height (int h)
+{
+  m_win.setMinimumHeight (h);
+}
+
+void
+uwindow_t::set_width (int w)
+{
+  m_win.setMinimumWidth (w);
+}
 }
