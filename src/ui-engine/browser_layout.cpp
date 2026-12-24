@@ -7,6 +7,8 @@ namespace net4
 ubrowser_layout_t::ubrowser_layout_t (uwindow_t &w)
     : m_layout (new QVBoxLayout (&w.get_m_win ()))
 {
+  m_layout->setContentsMargins (0, 0, 0, 0);
+  m_layout->setSpacing (0);
 }
 
 ubrowser_layout_t::~ubrowser_layout_t ()
